@@ -1,0 +1,62 @@
+{
+    "name": "@pankajudhas81/omp-speech-to-text",
+    "version": "0.1.0",
+    "description": "Speech-to-text extension for oh-my-pi (omp) — push-to-talk dictation via sox + Groq Whisper",
+    "keywords": [
+        "groq",
+        "omp",
+        "oh-my-pi",
+        "omp-plugin",
+        "speech-to-text",
+        "voice",
+        "whisper"
+    ],
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/pankajudhas81/omp-speech-to-text.git"
+    },
+    "files": [
+        "src",
+        "dist",
+        "skills",
+        "!src/**/*.test.ts"
+    ],
+    "type": "module",
+    "main": "dist/index.js",
+    "module": "src/index.ts",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "check": "tsc --noEmit",
+        "lint": "oxlint && oxfmt --check .",
+        "lint:fix": "oxlint --fix . && oxfmt --write .",
+        "format": "oxfmt --write ."
+    },
+    "devDependencies": {
+        "@earendil-works/pi-coding-agent": "latest",
+        "@earendil-works/pi-tui": "latest",
+        "@types/node": "^25.5.0",
+        "oxfmt": "0.41.0",
+        "oxlint": "1.56.0",
+        "typescript": "^5.0.0"
+    },
+    "peerDependencies": {
+        "@earendil-works/pi-coding-agent": "*",
+        "@earendil-works/pi-tui": "*"
+    },
+    "omp": {
+        "extensions": [
+            "./src/index.ts"
+        ],
+        "skills": [
+            "./skills"
+        ]
+    }
+}
